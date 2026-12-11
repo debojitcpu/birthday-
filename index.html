@@ -265,4 +265,414 @@
       background: radial-gradient(circle at 50% 75%, #fff 10%, #ffd54f 50%, #ff6f00 95%);
       border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
       box-shadow: 0 0 14px #ffb300;
-      animation: flicker
+      animation: flicker 0.8s infinite alternate;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .flame.out {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.2);
+      animation: none;
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+      100% { transform: translateX(-50%) scale(1.08) rotate(2deg); }
+    }
+
+    .cake-top {
+      position: absolute;
+      top: 48px;
+      left: 20px;
+      width: 120px;
+      height: 36px;
+      background: #f8bbd0;
+      border-radius: 10px 10px 0 0;
+      border-bottom: 4px solid #fff;
+    }
+
+    .cake-bottom {
+      position: absolute;
+      top: 84px;
+      left: 5px;
+      width: 150px;
+      height: 44px;
+      background: #f06292;
+      border-radius: 10px 10px 14px 14px;
+      box-shadow: 0 6px 0 #d81b60;
+    }
+
+    .btn-wish {
+      background: linear-gradient(135deg, #d81b60, #ec407a);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(216, 27, 96, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-wish:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(216, 27, 96, 0.4);
+    }
+
+    .wish-status {
+      margin-top: 14px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--primary);
+      min-height: 24px;
+    }
+
+    /* Heartfelt Note */
+    .love-letter {
+      background: var(--card-bg);
+      border-left: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 28px 26px;
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: left;
+      box-shadow: 0 10px 28px rgba(59, 28, 38, 0.07);
+      line-height: 1.8;
+      color: var(--text-dark);
+    }
+
+    .love-letter p {
+      margin-bottom: 14px;
+    }
+
+    .signature {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2rem;
+      color: var(--primary);
+      text-align: right;
+      margin-top: 8px;
+    }
+
+    /* Floating Music Player */
+    .music-btn {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 20;
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 50px;
+      padding: 10px 18px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .music-btn.playing {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 10, 15, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 20px;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 92%;
+      max-height: 86vh;
+      border-radius: 10px;
+      border: 3px solid #fff;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="floating-container" id="floating-container"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="container">
+    <div class="badge">✨ Special Day Celebration ✨</div>
+    <h1>Happy Birthday, Maina!</h1>
+    <p class="subtitle">May your day be as bright, graceful, and unforgettable as your smile.</p>
+
+    <!-- Photo Memories -->
+    <div class="gallery">
+      <div class="polaroid" onclick="openLightbox('193635.jpg')">
+        <img src="193635.jpg" alt="Maina in Tea Garden">
+        <div class="polaroid-caption">Pure Grace &amp; Charm</div>
+      </div>
+      <div class="polaroid" onclick="openLightbox('193631.jpg')">
+        <img src="193631.jpg" alt="Maina Traditional Look">
+        <div class="polaroid-caption">Timeless Elegance</div>
+      </div>
+    </div>
+
+    <!-- Interactive Wishes -->
+    <h2 class="section-title">Birthday Blessings for You</h2>
+    <p class="section-hint">Tap each card to reveal a special wish</p>
+
+    <div class="cards-grid">
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-front">
+            <div class="icon">🌸</div>
+            <h3>Endless Joy</h3>
+            <span>Tap to open</span>
+          </div>
+          <div class="flip-back">
+            May every morning bring you new reasons to smile and peace that stays with you all year long.
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-front">
+            <div class="icon">✈️</div>
+            <h3>Big Adventures</h3>
+            <span>Tap to open</span>
+          </div>
+          <div class="flip-back">
+            Here’s to exploring new places, capturing beautiful memories, and living every moment to the fullest.
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-front">
+            <div class="icon">💖</div>
+            <h3>Pure Love</h3>
+            <span>Tap to open</span>
+          </div>
+          <div class="flip-back">
+            You deserve all the warmth, kindness, and genuine affection this world has to offer, Maina.
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-front">
+            <div class="icon">✨</div>
+            <h3>Unstoppable Shine</h3>
+            <span>Tap to open</span>
+          </div>
+          <div class="flip-back">
+            Keep shining just the way you are—your grace and energy make everything around you brighter.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Cake -->
+    <div class="cake-section">
+      <h2 class="section-title" style="font-size:1.6rem;">Make a Birthday Wish</h2>
+      <div class="cake-box">
+        <div class="candle">
+          <div class="flame" id="flame"></div>
+        </div>
+        <div class="cake-top"></div>
+        <div class="cake-bottom"></div>
+      </div>
+      <button class="btn-wish" id="wish-btn" onclick="blowCandle()">Blow the Candle 🎂</button>
+      <div class="wish-status" id="wish-status"></div>
+    </div>
+
+    <!-- Personal Note -->
+    <div class="love-letter">
+      <p>Dear <strong>Maina</strong>,</p>
+      <p>
+        On your birthday, I just want to remind you how truly special you are. Whether you're dressed in timeless traditional elegance or enjoying nature's calm, you carry a warmth and charm that is completely effortless.
+      </p>
+      <p>
+        Wishing you good health, boundless happiness, and a year filled with moments that make your heart full. Happy Birthday once again!
+      </p>
+      <div class="signature">Warmest Wishes Always ♥</div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('active')">
+    <img id="lightbox-img" src="" alt="Preview">
+  </div>
+
+  <!-- Music Button -->
+  <button class="music-btn" id="music-btn" onclick="toggleMusic()">
+    <span id="music-icon">🎵</span>
+    <span id="music-label">Play Birthday Tune</span>
+  </button>
+
+  <script>
+    // Floating petals/hearts
+    const floatingContainer = document.getElementById('floating-container');
+    const symbols = ['🌸', '✨', '💖', '🌷'];
+    for (let i = 0; i < 18; i++) {
+      const el = document.createElement('div');
+      el.className = 'petal';
+      el.textContent = symbols[i % symbols.length];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = (8 + Math.random() * 8) + 's';
+      el.style.animationDelay = (Math.random() * 8) + 's';
+      floatingContainer.appendChild(el);
+    }
+
+    // Lightbox
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('active');
+    }
+
+    // Candle Blow & Confetti
+    let blown = false;
+    function blowCandle() {
+      const flame = document.getElementById('flame');
+      const status = document.getElementById('wish-status');
+      const btn = document.getElementById('wish-btn');
+
+      if (!blown) {
+        flame.classList.add('out');
+        status.textContent = '🎉 Yay! May all your wishes come true, Maina!';
+        btn.textContent = 'Relight Candle ✨';
+        blown = true;
+        launchConfetti();
+      } else {
+        flame.classList.remove('out');
+        status.textContent = '';
+        btn.textContent = 'Blow the Candle 🎂';
+        blown = false;
+      }
+    }
+
+    // Simple Confetti Burst
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let pieces = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti() {
+      const colors = ['#d81b60', '#f06292', '#ffd54f', '#4dd0e1', '#ba68c8'];
+      pieces = [];
+      for (let i = 0; i < 120; i++) {
+        pieces.push({
+          x: canvas.width / 2,
+          y: canvas.height / 2,
+          vx: (Math.random() - 0.5) * 14,
+          vy: (Math.random() - 0.7) * 14,
+          size: 6 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1
+        });
+      }
+      animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.35;
+        p.alpha -= 0.012;
+        ctx.globalAlpha = Math.max(p.alpha, 0);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+      });
+      pieces = pieces.filter(p => p.alpha > 0);
+      if (pieces.length > 0) requestAnimationFrame(animateConfetti);
+    }
+
+    // Gentle Web Audio Birthday Melody
+    let audioCtx = null;
+    let isPlaying = false;
+    let melodyTimer = null;
+
+    const notes = [
+      [261.63, 0.35], [261.63, 0.35], [293.66, 0.7], [261.63, 0.7], [349.23, 0.7], [329.63, 1.2],
+      [261.63, 0.35], [261.63, 0.35], [293.66, 0.7], [261.63, 0.7], [392.00, 0.7], [349.23, 1.2],
+      [261.63, 0.35], [261.63, 0.35], [523.25, 0.7], [440.00, 0.7], [349.23, 0.7], [329.63, 0.7], [293.66, 1.1],
+      [466.16, 0.35], [466.16, 0.35], [440.00, 0.7], [349.23, 0.7], [392.00, 0.7], [349.23, 1.4]
+    ];
+
+    function playMelodyLoop() {
+      if (!isPlaying) return;
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      let time = audioCtx.currentTime + 0.05;
+      let totalDuration = 0;
+
+      notes.forEach(([freq, dur]) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, time);
+        gain.gain.setValueAtTime(0.001, time);
+        gain.gain.exponentialRampToValueAtTime(0.12, time + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(time);
+        osc.stop(time + dur);
+        time += dur + 0.06;
+        totalDuration += dur + 0.06;
+      });
+
+      melodyTimer = setTimeout(playMelodyLoop, totalDuration * 1000 + 800);
+    }
+
+    function toggleMusic() {
+      const btn = document.getElementById('music-btn');
+      const label = document.getElementById('music-label');
+      const icon = document.getElementById('music-icon');
+
+      if (!isPlaying) {
+        isPlaying = true;
+        btn.classList.add('playing');
+        icon.textContent = '⏸️';
+        label.textContent = 'Pause Tune';
+        playMelodyLoop();
+      } else {
+        isPlaying = false;
+        clearTimeout(melodyTimer);
+        btn.classList.remove('playing');
+        icon.textContent = '🎵';
+        label.textContent = 'Play Birthday Tune';
+      }
+    }
+  </script>
+</body>
+</html>
